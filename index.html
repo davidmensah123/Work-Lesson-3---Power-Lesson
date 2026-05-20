@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mechanical Power - Interactive Physics Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax Configuration for rendering LaTeX-style equations -->
+    <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        .canvas-container {
+            position: relative;
+            background: #0f172a;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #334155;
+        }
+        .task-box {
+            border-left: 4px solid #6366f1;
+            background: #e0e7ff;
+        }
+        .derivation-block {
+            background: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.8;
+        }
+        .formula {
+            font-style: italic;
+            font-size: 1.25rem;
+        }
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+
+    <!-- Header -->
+    <header class="bg-slate-950 text-white py-12 px-6 shadow-lg border-b border-indigo-500/30">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-indigo-200 to-indigo-400">
+                Mechanical Power
+            </h1>
+            <div class="flex flex-wrap gap-3 mb-6">
+                <span class="bg-indigo-900/60 text-indigo-200 border border-indigo-700/50 px-3 py-1 rounded-full text-sm font-semibold">Rate of Work</span>
+                <span class="bg-indigo-900/60 text-indigo-200 border border-indigo-700/50 px-3 py-1 rounded-full text-sm font-semibold">Watts & Horsepower</span>
+                <span class="bg-indigo-900/60 text-indigo-200 border border-indigo-700/50 px-3 py-1 rounded-full text-sm font-semibold">P = F · v</span>
+                <span class="bg-indigo-900/60 text-indigo-200 border border-indigo-700/50 px-3 py-1 rounded-full text-sm font-semibold">Power-Time Area</span>
+            </div>
+            <div class="bg-indigo-950/55 p-6 rounded-xl border border-indigo-800/40">
+                <div class="text-xs font-bold uppercase tracking-wider text-indigo-300 mb-1">IB/AQA/OCR/EDEXCEL</div>
+                <h2 class="text-xl font-semibold mb-2 text-indigo-300">Learning Objectives</h2>
+                <ul class="list-disc ml-5 space-y-1 text-slate-300">
+                    <li>Define mechanical power as the time rate of energy transfer or work done.</li>
+                    <li>Solve problems combining force, displacement, time, and velocity to calculate power.</li>
+                    <li>Interpret Power-Time ($P\text{-}t$) graphs and use the area under the curve to determine total work done.</li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto py-12 px-6 space-y-16">
+
+        <!-- Nature of Science -->
+        <section class="prose prose-indigo max-w-none">
+            <h2 class="text-2xl font-bold border-b-2 border-indigo-200 pb-2">Nature of Science</h2>
+            <p class="italic text-slate-600">
+                "The theory of conservation of energy helps us explain natural phenomena, quantitatively calculate parameters, and make predictions to inform situations. By understanding mechanical power, engineers can design and optimize energy transfers, ranging from historical steam engines to modern high-efficiency electric motors and turbines."
+            </p>
+        </section>
+
+        <!-- Section 1: What is Power? -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-indigo-200 pb-2">1. The Definition of Mechanical Power</h2>
+            <p>
+                <strong>Power ($P$)</strong> is defined as the time rate of energy transfer, or the rate at which work is done. It measures how quickly work is completed:
+            </p>
+            
+            <div class="derivation-block text-center text-lg space-y-2">
+                <div class="formula font-bold text-indigo-950">$$\text{Power } (P) = \frac{\text{Work Done } (W)}{\text{Time taken } (t)}$$</div>
+                <div class="formula font-bold text-indigo-950">$$P = \frac{\Delta E}{\Delta t}$$</div>
+                <div class="text-xs text-slate-600">The S.I. unit of power is the <strong>Watt ($\text{W}$)</strong>, named after Scottish engineer James Watt. One Watt is equivalent to one Joule per second ($1\text{ W} = 1\text{ J s}^{-1}$).</div>
+            </div>
+
+            <!-- Paradigm Shift -->
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-5 space-y-2 text-amber-900">
+                <h4 class="font-bold flex items-center gap-2">
+                    <svg class="w-5 height-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    Historical Paradigm Shift: Horsepower ($\text{hp}$)
+                </h4>
+                <p class="text-sm">
+                    Before the standardization of S.I. units in the 18th century, power was measured in terms of **horsepower** ($\text{hp}$), which was originally introduced by James Watt to compare the power of steam engines with that of draft horses. Today, many industries (especially automotive) still quote machine and vehicle output power in horsepower.
+                </p>
+                <div class="text-sm font-bold font-mono text-center bg-white/60 p-2 rounded border border-amber-300">
+                    $$1\text{ hp} \approx 746\text{ W}$$
+                </div>
+            </div>
+
+            <h3 class="font-bold text-lg text-indigo-950">Interactive: Crane Hoist Simulator</h3>
+            <p class="text-sm">
+                Adjust the mass of the load, vertical lifting height, and target time. Click "Lift Load" to watch the useful mechanical power and gravitational potential energy ($E_p = mgh$) change in real-time.
+            </p>
+
+            <!-- Crane Hoist Simulator -->
+            <div class="canvas-container h-[380px] flex flex-col justify-between p-4" id="crane-sandbox">
+                <div class="flex justify-between items-center text-white text-xs font-mono bg-black/40 p-2 rounded">
+                    <div>System: <span class="text-indigo-400">Mechanical Crane Lift</span></div>
+                    <div>Work Done ($W$): <span id="crane-work-lbl" class="text-blue-400 font-bold">0.0 J</span></div>
+                    <div>Useful Power ($P$): <span id="crane-power-lbl" class="text-emerald-400 font-bold">0.0 W</span></div>
+                </div>
+
+                <div class="relative w-full h-48 flex items-center justify-center">
+                    <svg width="340" height="180" viewBox="0 0 340 180" class="overflow-visible">
+                        <!-- Ground base -->
+                        <line x1="20" y1="160" x2="320" y2="160" stroke="#475569" stroke-width="3" />
+                        
+                        <!-- Crane Tower Structure -->
+                        <line x1="60" y1="160" x2="60" y2="40" stroke="#e2e8f0" stroke-width="6" />
+                        <line x1="60" y1="40" x2="220" y2="40" stroke="#e2e8f0" stroke-width="4" />
+                        <line x1="60" y1="60" x2="110" y2="40" stroke="#94a3b8" stroke-width="2" />
+                        
+                        <!-- Pulley Wheel -->
+                        <circle cx="210" cy="40" r="10" fill="#475569" stroke="#94a3b8" stroke-width="2" />
+
+                        <!-- Cable line -->
+                        <line x1="60" y1="110" x2="210" y2="40" stroke="#cbd5e1" stroke-width="1.5" /> <!-- motor line -->
+                        <line x1="210" y1="40" x2="210" y2="100" id="crane-cable" stroke="#f1f5f9" stroke-width="1.5" />
+
+                        <!-- Load Box -->
+                        <g id="crane-load" transform="translate(195, 100)">
+                            <rect x="0" y="0" width="30" height="30" fill="#3b82f6" stroke="#1e293b" stroke-width="1.5" rx="3" />
+                            <text x="15" y="18" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold" id="crane-mass-txt">100kg</text>
+                        </g>
+
+                        <!-- Height Measurement Scale -->
+                        <line x1="260" y1="160" x2="260" y2="40" stroke="#475569" stroke-dasharray="2" />
+                        <path d="M 255 160 L 265 160 M 255 40 L 265 40" stroke="#475569" />
+                        <text x="275" y="105" font-size="10" fill="#94a3b8" id="crane-height-txt">h = 5 m</text>
+                    </svg>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-white text-xs items-center">
+                    <div>
+                        <label class="block text-slate-300 font-semibold mb-1">Mass (m): <span id="slider-m-lbl" class="text-indigo-400 font-bold">100 kg</span></label>
+                        <input type="range" id="slider-crane-m" min="50" max="300" step="10" value="100" class="w-full bg-slate-700 h-1 rounded" oninput="updateCraneValues()">
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 font-semibold mb-1">Height (h): <span id="slider-h-lbl" class="text-indigo-400 font-bold">5.0 m</span></label>
+                        <input type="range" id="slider-crane-h" min="2.0" max="10.0" step="0.5" value="5.0" class="w-full bg-slate-700 h-1 rounded" oninput="updateCraneValues()">
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 font-semibold mb-1">Time (t): <span id="slider-t-lbl" class="text-indigo-400 font-bold">5.0 s</span></label>
+                        <input type="range" id="slider-crane-t" min="1.0" max="10.0" step="0.5" value="5.0" class="w-full bg-slate-700 h-1 rounded" oninput="updateCraneValues()">
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="runCraneLift()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 px-3 rounded-lg flex-1 transition text-center">Lift Load</button>
+                        <button onclick="resetCraneSim()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-2.5 px-3 rounded transition">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Power, Force, and Velocity -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-indigo-200 pb-2">2. Power developed by a constant force</h2>
+            <p>
+                When a constant force ($F$) pushes or pulls an object at a constant velocity ($v$) in the direction of the force, we can rewrite the power expression using the definition of velocity:
+            </p>
+            
+            <div class="derivation-block space-y-2">
+                <div>We know that: $W = F \cdot s$ (Work Done = Force × displacement)</div>
+                <div>Since Power is the rate of work done:</div>
+                <div class="pl-6 italic">$$P = \frac{W}{t} = \frac{F \cdot s}{t}$$</div>
+                <div>Since constant velocity is defined as displacement over time ($v = \frac{s}{t}$):</div>
+                <div class="text-center font-bold text-indigo-900 text-lg mt-2">
+                    $$P = F \cdot v$$
+                </div>
+                <div class="text-xs text-slate-500 mt-2 text-center">If the force vector acts at an angle $\theta$ relative to the velocity vector: $P = F \cdot v \cdot \cos \theta$</div>
+            </div>
+
+            <h3 class="font-bold text-lg text-indigo-950">Interactive: Car Constant-Velocity Cruiser</h3>
+            <p class="text-sm">
+                Adjust the driving force of the car's engine (which equals the total drag resistance at constant speed) and the speed of travel. The background scrolling speed changes proportionally to represent velocity.
+            </p>
+
+            <!-- Car Simulator -->
+            <div class="canvas-container h-80 bg-slate-900 p-4 flex flex-col justify-between" id="car-sandbox">
+                <div class="flex justify-between items-center text-white text-xs font-mono bg-black/40 p-2 rounded">
+                    <div>Cruising Simulator: <span class="text-indigo-400 font-bold">P = F · v</span></div>
+                    <div>Developed Power ($P$): <span id="car-watts-lbl" class="text-amber-400 font-bold">0.0 W</span></div>
+                    <div>Horsepower ($P_{\text{hp}}$): <span id="car-hp-lbl" class="text-emerald-400 font-bold">0.0 hp</span></div>
+                </div>
+
+                <div class="relative w-full h-36 flex items-center overflow-hidden rounded-lg">
+                    <!-- Parallax scrolling background (stars/mountains) -->
+                    <div id="car-bg-layer" class="absolute inset-0 bg-repeat-x flex items-end opacity-25" style="background-image: radial-gradient(circle, #475569 1px, transparent 1px); background-size: 16px 16px;"></div>
+
+                    <!-- Road -->
+                    <rect x="0" y="100" width="100%" height="20" fill="#1e293b" class="absolute bottom-0 inset-x-0 border-t-2 border-dashed border-slate-600" />
+
+                    <!-- Vector Forces overlay centering on Car position -->
+                    <svg width="100%" height="100%" class="absolute inset-0 overflow-visible">
+                        <!-- Resistive drag arrow (Red) -->
+                        <path id="svg-drag-arrow" d="M 120 70 L 60 70" stroke="#ef4444" stroke-width="2.5" marker-end="url(#arrow-red)" />
+                        <text x="85" y="60" font-size="8" fill="#ef4444" font-weight="bold">F_drag</text>
+
+                        <!-- Engine drive arrow (Green) -->
+                        <path id="svg-drive-arrow" d="M 170 70 L 230 70" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrow-green)" />
+                        <text x="200" y="60" font-size="8" fill="#10b981" font-weight="bold">F_drive</text>
+
+                        <!-- Car shape group -->
+                        <g id="cruising-car" transform="translate(125, 52)">
+                            <rect x="0" y="10" width="40" height="15" fill="#e11d48" rx="2" />
+                            <rect x="10" y="3" width="20" height="8" fill="#93c5fd" rx="1" />
+                            <!-- Wheels -->
+                            <circle cx="8" cy="25" r="4" fill="#000000" />
+                            <circle cx="32" cy="25" r="4" fill="#000000" />
+                        </g>
+
+                        <defs>
+                            <marker id="arrow-red" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#ef4444" /></marker>
+                            <marker id="arrow-green" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#10b981" /></marker>
+                        </defs>
+                    </svg>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-white text-xs">
+                    <div>
+                        <label class="block text-slate-300 font-semibold mb-1">Engine Driving Force (F): <span id="car-force-lbl" class="text-indigo-400">800 N</span></label>
+                        <input type="range" id="car-force-slider" min="100" max="2000" step="50" value="800" class="w-full bg-slate-700 h-1 rounded" oninput="updateCarSim()">
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 font-semibold mb-1">Cruising Speed (v): <span id="car-speed-lbl" class="text-indigo-400">30.0 m/s</span></label>
+                        <input type="range" id="car-speed-slider" min="5" max="50" step="1" value="30" class="w-full bg-slate-700 h-1 rounded" oninput="updateCarSim()">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Power vs. Time Graphs -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-indigo-200 pb-2">3. Power vs. Time Graphs ($P\text{-}t$)</h2>
+            <p>
+                In many real-world systems, the power delivered is not constant. We can represent power over time on a graph. Since $P = \frac{dW}{dt}$, we can integrate both sides to find that the <strong>area under a Power-Time ($P\text{-}t$) graph represents the net Work Done</strong> (or total energy transferred):
+            </p>
+            <div class="derivation-block text-center italic font-bold">
+                $$\text{Work Done } (W) = \int P \, dt = \text{Area under the } P\text{-}t \text{ graph}$$
+            </div>
+
+            <!-- Dynamic Graph Area Sandbox -->
+            <div class="canvas-container h-[420px] bg-slate-950 p-4 flex flex-col justify-between" id="graph-sandbox">
+                <div class="flex justify-between items-center text-white text-xs font-mono bg-black/40 p-2 rounded">
+                    <div>Interactive Graph: <span class="text-indigo-400 font-bold">P-t Area Integrator</span></div>
+                    <div>Total Work Done: <span id="graph-work-lbl" class="text-emerald-400 font-bold">1000 J</span></div>
+                </div>
+
+                <!-- Custom SVG Graph plotting constant and linearly changing fields -->
+                <div class="relative w-full h-56 flex items-center justify-center">
+                    <svg width="340" height="200" viewBox="0 0 340 200" id="svg-sandbox-graph" class="overflow-visible">
+                        <!-- Horizontal/Vertical Grid Guides -->
+                        <line x1="40" y1="160" x2="320" y2="160" stroke="#334155" stroke-dasharray="2" />
+                        <line x1="40" y1="100" x2="320" y2="100" stroke="#334155" stroke-dasharray="2" />
+                        <line x1="40" y1="40" x2="320" y2="40" stroke="#334155" stroke-dasharray="2" />
+                        
+                        <line x1="40" y1="160" x2="320" y2="160" stroke="#475569" stroke-width="1.5" /> <!-- base x-axis -->
+                        <line x1="40" y1="30" x2="40" y2="170" stroke="#475569" stroke-width="1.5" /> <!-- y-axis -->
+                        
+                        <line x1="133" y1="30" x2="133" y2="170" stroke="#334155" stroke-dasharray="2" />
+                        <line x1="226" y1="30" x2="226" y2="170" stroke="#334155" stroke-dasharray="2" />
+                        <line x1="320" y1="30" x2="320" y2="170" stroke="#334155" stroke-dasharray="2" />
+
+                        <!-- Axis Labels -->
+                        <text x="35" y="163" font-size="8" fill="#94a3b8" text-anchor="end">0 W</text>
+                        <text x="35" y="103" font-size="8" fill="#94a3b8" text-anchor="end">50 W</text>
+                        <text x="35" y="43" font-size="8" fill="#94a3b8" text-anchor="end">100 W</text>
+
+                        <text x="40" y="173" font-size="8" fill="#94a3b8" text-anchor="middle">0 s</text>
+                        <text x="133" y="173" font-size="8" fill="#94a3b8" text-anchor="middle">5 s</text>
+                        <text x="226" y="173" font-size="8" fill="#94a3b8" text-anchor="middle">10 s</text>
+                        <text x="320" y="173" font-size="8" fill="#94a3b8" text-anchor="middle">15 s</text>
+
+                        <text x="325" y="155" font-size="9" fill="#94a3b8" font-weight="bold">t</text>
+                        <text x="45" y="25" font-size="9" fill="#94a3b8" font-weight="bold">Power (P)</text>
+
+                        <!-- Areas Polygons (Filled dynamically by JS) -->
+                        <path id="svg-area-1" fill="#10b981" fill-opacity="0.25" d="M 40 160 L 40 160 L 133 100 L 133 160 Z" />
+                        <path id="svg-area-2" fill="#10b981" fill-opacity="0.25" d="M 133 160 L 133 100 L 226 100 L 226 160 Z" />
+                        <path id="svg-area-3" fill="#10b981" fill-opacity="0.25" d="M 226 160 L 226 100 L 320 160 L 320 160 Z" />
+
+                        <!-- Plotting Lines -->
+                        <path id="svg-graph-line" d="M 40 160 L 133 100 L 226 100 L 320 160" fill="none" stroke="#6366f1" stroke-width="4" />
+                    </svg>
+                </div>
+
+                <!-- Sliders for manipulating Power profile in real-time -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-white text-xs mt-2">
+                    <div>
+                        <label class="block text-slate-300 font-semibold mb-1 flex justify-between">
+                            <span>Power at t = 5 s (P₁):</span>
+                            <span class="text-indigo-400 font-bold" id="lbl-p1">50 W</span>
+                        </label>
+                        <input type="range" id="slider-p1" min="0" max="100" value="50" class="w-full bg-slate-700 h-1 rounded" oninput="updateGraphSandbox()">
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 font-semibold mb-1 flex justify-between">
+                            <span>Power at t = 10 s (P₂):</span>
+                            <span class="text-indigo-400 font-bold" id="lbl-p2">50 W</span>
+                        </label>
+                        <input type="range" id="slider-p2" min="0" max="100" value="50" class="w-full bg-slate-700 h-1 rounded" oninput="updateGraphSandbox()">
+                    </div>
+                    <div>
+                        <label class="block text-slate-300 font-semibold mb-1 flex justify-between">
+                            <span>Power at t = 15 s (P₃):</span>
+                            <span class="text-indigo-400 font-bold" id="lbl-p3">0 W</span>
+                        </label>
+                        <input type="range" id="slider-p3" min="0" max="100" value="0" class="w-full bg-slate-700 h-1 rounded" oninput="updateGraphSandbox()">
+                    </div>
+                </div>
+
+                <!-- Numerical Area breakdown equations -->
+                <div class="text-[11px] font-mono text-slate-300 border-t border-slate-800 pt-2 flex flex-col md:flex-row justify-between mt-2">
+                    <div>Area 1 (0 to 5s): <span id="math-area-1" class="text-emerald-400 font-bold">125 J</span></div>
+                    <div>Area 2 (5 to 10s): <span id="math-area-2" class="text-emerald-400 font-bold">250 J</span></div>
+                    <div>Area 3 (10 to 15s): <span id="math-area-3" class="text-emerald-400 font-bold">125 J</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculation Challenges Section -->
+        <section class="space-y-10">
+            <h2 class="text-3xl font-bold text-center text-indigo-950 pt-8">Calculation Challenges</h2>
+
+            <!-- Challenge 1 -->
+            <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-200">
+                <div class="flex items-start justify-between mb-4">
+                    <h3 class="text-xl font-bold text-indigo-900">Task 1: Electric Hoist Lifting Speed</h3>
+                    <span class="text-slate-400 font-mono text-sm">[3 Marks]</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div class="space-y-4">
+                        <p class="text-sm">
+                            An electric hoist lifts an engine block of mass $250\text{ kg}$ vertically through a height of $6.0\text{ m}$ in a time of $12\text{ s}$ at a constant speed. Calculate the useful power output developed by the hoist. (Use $g = 9.81\text{ m s}^{-2}$)
+                        </p>
+                        <div class="flex gap-4 items-center">
+                            <input type="number" id="task1-input" class="p-2 border border-slate-300 rounded-lg w-32 outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Result">
+                            <span class="text-slate-500 font-semibold">W</span>
+                        </div>
+                    </div>
+                    <!-- Task 1 Graphic Diagram -->
+                    <div class="canvas-container h-40 bg-slate-50 border border-slate-100 flex items-center justify-center">
+                        <svg width="240" height="130" viewBox="0 0 240 130">
+                            <line x1="120" y1="10" x2="120" y2="90" stroke="#475569" stroke-width="1.5" />
+                            <rect x="95" y="55" width="50" height="30" fill="#3b82f6" stroke="#1e293b" stroke-width="1.5" rx="3" />
+                            <text x="120" y="73" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">m = 250 kg</text>
+                            
+                            <!-- Upward velocity vector -->
+                            <path d="M 75 80 L 75 40" stroke="#10b981" stroke-width="2" marker-end="url(#arrow-green-challenge)" />
+                            <text x="75" y="32" font-size="8" fill="#10b981" text-anchor="middle" font-weight="bold">Lifting</text>
+                            
+                            <line x1="165" y1="10" x2="165" y2="90" stroke="#94a3b8" stroke-dasharray="2" />
+                            <text x="175" y="55" font-size="9" fill="#475569">h = 6.0 m</text>
+                            <text x="175" y="70" font-size="9" fill="#475569">t = 12 s</text>
+
+                            <defs>
+                                <marker id="arrow-green-challenge" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 6 2.5, 0 5" fill="#10b981" /></marker>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-4">
+                    <button onclick="checkTask1()" class="bg-indigo-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-indigo-700 transition">Check Answer</button>
+                    <button onclick="toggleSolution('sol-1')" class="bg-slate-100 text-slate-700 px-6 py-2 rounded-lg font-bold hover:bg-slate-200">Show Full Solution</button>
+                </div>
+                <p id="msg-task-1" class="mt-4 font-medium"></p>
+                <div id="sol-1" class="hidden mt-4 p-6 bg-slate-50 border-l-4 border-indigo-500 rounded text-sm space-y-4">
+                    <strong>Step-by-step Solution:</strong><br>
+                    <p>First, calculate the mechanical Work Done ($W$) against gravity, which is equal to the gain in Gravitational Potential Energy ($E_p$):</p>
+                    <div class="italic pl-6">$$W = m g h = 250\text{ kg} \times 9.81\text{ m s}^{-2} \times 6.0\text{ m} = 14,715\text{ J}$$</div>
+                    <p>Next, use the power formula to find the rate of work done over time:</p>
+                    <div class="italic pl-6">$$P = \frac{W}{t} = \frac{14,715\text{ J}}{12\text{ s}} = \mathbf{1226.25\text{ W}}$$ (or $1226\text{ W}$ using standard rounding).</div>
+                </div>
+            </div>
+
+            <!-- Challenge 2 -->
+            <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-200">
+                <div class="flex items-start justify-between mb-4">
+                    <h3 class="text-xl font-bold text-indigo-900">Task 2: Cruiser Drag and Horsepower</h3>
+                    <span class="text-slate-400 font-mono text-sm">[3 Marks]</span>
+                </div>
+                <div class="space-y-4">
+                    <p class="text-sm">
+                        A sports car is traveling at a constant speed of $35.0\text{ m s}^{-1}$ along a horizontal motorway. The total resistive forces opposing its motion (friction and air resistance) equal $850\text{ N}$. Calculate the power output developed by the car's engine.
+                    </p>
+                    <div class="flex gap-4 items-center">
+                        <input type="number" id="task2-input" class="p-2 border border-slate-300 rounded-lg w-32 outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Result">
+                        <span class="text-slate-500 font-semibold">W</span>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-4">
+                    <button onclick="checkTask2()" class="bg-indigo-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-indigo-700 transition">Check Answer</button>
+                    <button onclick="toggleSolution('sol-2')" class="bg-slate-100 text-slate-700 px-6 py-2 rounded-lg font-bold hover:bg-slate-200">Show Full Solution</button>
+                </div>
+                <p id="msg-task-2" class="mt-4 font-medium"></p>
+                <div id="sol-2" class="hidden mt-4 p-6 bg-slate-50 border-l-4 border-indigo-500 rounded text-sm space-y-4">
+                    <strong>Step-by-step Solution:</strong><br>
+                    <p>Since the car is traveling at a constant speed, the driving force of the engine exactly balances the opposing resistive forces (Newton's 1st Law):</p>
+                    <div class="italic pl-6">$$F_{\text{drive}} = F_{\text{drag}} = 850\text{ N}$$</div>
+                    <p>Now, use the relationship between power, constant force, and constant velocity ($P = F \cdot v$):</p>
+                    <div class="italic pl-6">$$P = F \cdot v = 850\text{ N} \times 35.0\text{ m s}^{-1} = \mathbf{29,750\text{ W}}$$ (or $29.8\text{ kW}$).</div>
+                </div>
+            </div>
+
+            <!-- Challenge 3 -->
+            <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-200">
+                <div class="flex items-start justify-between mb-4">
+                    <h3 class="text-xl font-bold text-indigo-900">Task 3: Conversion to Horsepower</h3>
+                    <span class="text-slate-400 font-mono text-sm">[2 Marks]</span>
+                </div>
+                <p class="mb-4">
+                    Convert the engine power developed by the sports car in <strong>Task 2</strong> into horsepower ($\text{hp}$), using the Watt-Horsepower conversion constant: $1\text{ hp} \approx 746\text{ W}$.
+                </p>
+                <div class="flex gap-4 items-center">
+                    <input type="number" id="task3-input" class="p-2 border border-slate-300 rounded-lg w-32 outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Result" step="0.01">
+                    <span class="text-slate-500 font-semibold">hp</span>
+                </div>
+
+                <div class="mt-6 flex gap-4">
+                    <button onclick="checkTask3()" class="bg-indigo-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-indigo-700 transition">Check Answer</button>
+                    <button onclick="toggleSolution('sol-3')" class="bg-slate-100 text-slate-700 px-6 py-2 rounded-lg font-bold hover:bg-slate-200">Show Full Solution</button>
+                </div>
+                <p id="msg-task-3" class="mt-4 font-medium"></p>
+                <div id="sol-3" class="hidden mt-4 p-6 bg-slate-50 border-l-4 border-indigo-500 rounded text-sm space-y-4">
+                    <strong>Step-by-step Solution:</strong><br>
+                    <p>To convert from Watts to horsepower, divide the power in Watts by the conversion constant ($746\text{ W/hp}$):</p>
+                    <div class="italic pl-6">$$\text{Power in hp} = \frac{\text{Power in Watts}}{746\text{ W hp}^{-1}} = \frac{29,750\text{ W}}{746\text{ W hp}^{-1}} \approx \mathbf{39.88\text{ hp}}$$ (approx. $40\text{ hp}$).</div>
+                </div>
+            </div>
+
+            <!-- Challenge 4 -->
+            <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-200">
+                <div class="flex items-start justify-between mb-4">
+                    <h3 class="text-xl font-bold text-indigo-900">Task 4: Work Integration from $P\text{-}t$ Graph</h3>
+                    <span class="text-slate-400 font-mono text-sm">[4 Marks]</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div class="space-y-4">
+                        <p class="text-sm">
+                            An industrial packing machine's power profile is monitored over $15\text{ s}$. From $t = 0\text{ s}$ to $t = 5.0\text{ s}$, the power increases linearly from $0$ to $80\text{ W}$. From $t = 5.0\text{ s}$ to $t = 15.0\text{ s}$, the power remains constant at $80\text{ W}$. Calculate the total energy consumed by the machine during the $15.0\text{ s}$ run.
+                        </p>
+                        <div class="flex gap-4 items-center">
+                            <input type="number" id="task4-input" class="p-2 border border-slate-300 rounded-lg w-32 outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Result">
+                            <span class="text-slate-500 font-semibold">J</span>
+                        </div>
+                    </div>
+                    <!-- Task 4 Graph Diagram -->
+                    <div class="canvas-container h-40 bg-slate-50 border border-slate-100 flex items-center justify-center">
+                        <svg width="220" height="130" viewBox="0 0 220 130">
+                            <!-- Axis lines -->
+                            <line x1="30" y1="100" x2="200" y2="100" stroke="#475569" stroke-width="1.5" />
+                            <line x1="30" y1="20" x2="30" y2="100" stroke="#475569" stroke-width="1.5" />
+                            
+                            <!-- Graph Plots -->
+                            <polygon points="30,100 80,40 180,40 180,100" fill="#818cf8" fill-opacity="0.2" />
+                            <polyline points="30,100 80,40 180,40" fill="none" stroke="#4f46e5" stroke-width="2.5" />
+
+                            <!-- Ticks & Labels -->
+                            <text x="25" y="103" font-size="8" fill="#64748b" text-anchor="end">0</text>
+                            <text x="25" y="43" font-size="8" fill="#64748b" text-anchor="end">80 W</text>
+                            <text x="30" y="112" font-size="8" fill="#64748b" text-anchor="middle">0s</text>
+                            <text x="80" y="112" font-size="8" fill="#64748b" text-anchor="middle">5s</text>
+                            <text x="180" y="112" font-size="8" fill="#64748b" text-anchor="middle">15s</text>
+
+                            <text x="195" y="113" font-size="9" fill="#475569">t</text>
+                            <text x="45" y="25" font-size="9" fill="#475569">Power</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-4">
+                    <button onclick="checkTask4()" class="bg-indigo-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-indigo-700 transition">Check Answer</button>
+                    <button onclick="toggleSolution('sol-4')" class="bg-slate-100 text-slate-700 px-6 py-2 rounded-lg font-bold hover:bg-slate-200">Show Full Solution</button>
+                </div>
+                <p id="msg-task-4" class="mt-4 font-medium"></p>
+                <div id="sol-4" class="hidden mt-4 p-6 bg-slate-50 border-l-4 border-indigo-500 rounded text-sm space-y-4">
+                    <strong>Step-by-step Solution:</strong><br>
+                    <p>Total energy consumed is equal to the area under the Power-Time curve, which can be split into two geometric segments:</p>
+                    <ol class="list-decimal ml-5 space-y-2">
+                        <li>
+                            <strong>Area 1 (0 to 5 s, Triangular segment):</strong>
+                            <div class="italic">$$\text{Area}_1 = \frac{1}{2} \times \text{base} \times \text{height} = \frac{1}{2} \times 5.0\text{ s} \times 80\text{ W} = 200\text{ J}$$</div>
+                        </li>
+                        <li>
+                            <strong>Area 2 (5 to 15 s, Rectangular segment):</strong>
+                            <div class="italic">$$\text{Area}_2 = \text{width} \times \text{height} = (15.0\text{ s} - 5.0\text{ s}) \times 80\text{ W} = 10.0\text{ s} \times 80\text{ W} = 800\text{ J}$$</div>
+                        </li>
+                    </ol>
+                    <p>Summing both segments gives the total energy output:</p>
+                    <div class="italic pl-6">$$\text{Total Energy} = \text{Area}_1 + \text{Area}_2 = 200\text{ J} + 800\text{ J} = \mathbf{1000\text{ J}}$$ (or $1.00\text{ kJ}$).</div>
+                </div>
+            </div>
+
+            <!-- Challenge 5 -->
+            <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-200">
+                <div class="flex items-start justify-between mb-4">
+                    <h3 class="text-xl font-bold text-indigo-900">Task 5: Hydroelectric Turbine Output</h3>
+                    <span class="text-slate-400 font-mono text-sm">[6 Marks]</span>
+                </div>
+                <p class="mb-4">
+                    A hydroelectric turbine generator is driven by water falling from a vertical reservoir height of $30.0\text{ m}$ at a constant volume flow rate of $0.050\text{ m}^3\text{ s}^{-1}$. Knowing that water density is $1000\text{ kg m}^{-3}$, calculate:
+                    <br>(a) the mass of water striking the turbine per second, and
+                    <br>(b) the maximum theoretical electrical power generated if the generator unit has an operating efficiency of $80\%$. (Use $g = 9.81\text{ m s}^{-2}$)
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <label class="block text-xs font-semibold text-slate-600">Part (a): Mass Flow Rate</label>
+                        <div class="flex gap-4 items-center">
+                            <input type="number" id="task5a-input" class="p-2 border border-slate-300 rounded-lg w-32 outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Mass Rate">
+                            <span class="text-slate-500 font-semibold">kg s<sup>–1</sup></span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-xs font-semibold text-slate-600">Part (b): Electrical Power</label>
+                        <div class="flex gap-4 items-center">
+                            <input type="number" id="task5b-input" class="p-2 border border-slate-300 rounded-lg w-32 outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Power" step="0.1">
+                            <span class="text-slate-500 font-semibold">W</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-4">
+                    <button onclick="checkTask5()" class="bg-indigo-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-indigo-700 transition">Check Answers</button>
+                    <button onclick="toggleSolution('sol-5')" class="bg-slate-100 text-slate-700 px-6 py-2 rounded-lg font-bold hover:bg-slate-200">Show Full Solution</button>
+                </div>
+                <p id="msg-task-5" class="mt-4 font-medium"></p>
+                <div id="sol-5" class="hidden mt-4 p-6 bg-slate-50 border-l-4 border-indigo-500 rounded text-sm space-y-4">
+                    <strong>Step-by-step Solution:</strong><br>
+                    <p><strong>Part (a): Mass of water striking per second</strong></p>
+                    <div class="italic pl-6">$$\text{Mass Flow Rate } \left(\frac{\Delta m}{\Delta t}\right) = \text{density } (\rho) \times \text{Volume Flow Rate } \left(\frac{\Delta V}{\Delta t}\right)$$</div>
+                    <div class="italic pl-6">$$\frac{\Delta m}{\Delta t} = 1000\text{ kg m}^{-3} \times 0.050\text{ m}^3\text{ s}^{-1} = \mathbf{50\text{ kg s}^{-1}}$$</div>
+
+                    <p class="mt-4"><strong>Part (b): Electrical power output</strong></p>
+                    <p>First, find the total input potential power rate ($\text{Power}_{\text{in}}$) of the falling column of water:</p>
+                    <div class="italic pl-6">$$\text{Power}_{\text{in}} = \frac{E_p}{t} = \left(\frac{\Delta m}{\Delta t}\right) \cdot g \cdot h = 50\text{ kg s}^{-1} \times 9.81\text{ m s}^{-2} \times 30.0\text{ m} = 14,715\text{ W}$$</div>
+                    <p>Now, apply the efficiency percentage of the generator to find the useful electrical power developed:</p>
+                    <div class="italic pl-6">$$\text{Power}_{\text{out}} = \text{Power}_{\text{in}} \times \text{Efficiency} = 14,715\text{ W} \times 0.80 = \mathbf{11,772\text{ W}}$$ (or $11.8\text{ kW}$).</div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Quick Knowledge Check (MCQs) -->
+        <section class="space-y-8 bg-indigo-50/30 p-8 rounded-3xl border border-indigo-100">
+            <h2 class="text-3xl font-bold text-indigo-900 border-b-2 border-indigo-200 pb-2">Quick Knowledge Check</h2>
+            <div id="quiz-container" class="space-y-8">
+                <!-- Q1 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">1. Which of the following is the correct definition of mechanical power?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(1, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-1">A: The product of the force applied and the displacement in that direction.</button>
+                        <button onclick="checkMCQ(1, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-1">B: The rate of change of momentum of an object.</button>
+                        <button onclick="checkMCQ(1, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-1">C: The time rate of energy transfer or work done.</button>
+                        <button onclick="checkMCQ(1, 'D')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-1">D: The total mechanical energy stored within an isolated closed system.</button>
+                    </div>
+                    <p id="feedback-1" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q2 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">2. Which combination of units correctly expresses the Watt?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(2, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-2">A: $\text{J s}$</button>
+                        <button onclick="checkMCQ(2, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-2">B: $\text{J s}^{-1}$</button>
+                        <button onclick="checkMCQ(2, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-2">C: $\text{kg m s}^{-2}$</button>
+                        <button onclick="checkMCQ(2, 'D')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-2">D: $\text{N m}^{-1}$</button>
+                    </div>
+                    <p id="feedback-2" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q3 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">3. A boat is pulled at a constant speed of $8.0\text{ m s}^{-1}$ by a tow-rope with a tension of $600\text{ N}$. How much power is developed by the tow-rope?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(3, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-3">A: $75\text{ W}$</button>
+                        <button onclick="checkMCQ(3, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-3">B: $4800\text{ W}$</button>
+                        <button onclick="checkMCQ(3, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-3">C: $2400\text{ W}$</button>
+                        <button onclick="checkMCQ(3, 'D')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-3">D: $48000\text{ W}$</button>
+                    </div>
+                    <p id="feedback-3" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q4 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">4. What does the area under a Power-Time ($P\text{-}t$) graph represent?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(4, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-4">A: The average rate of acceleration.</button>
+                        <button onclick="checkMCQ(4, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-4">B: The instantaneous change in velocity.</button>
+                        <button onclick="checkMCQ(4, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-4">C: The total work done or energy transferred.</button>
+                        <button onclick="checkMCQ(4, 'D')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-4">D: The net force developed over time.</button>
+                    </div>
+                    <p id="feedback-4" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q5 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">5. If $1\text{ hp} \approx 746\text{ W}$, how much horsepower is developed by an engine that outputs exactly $14,920\text{ W}$?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(5, 'A')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-5">A: $10\text{ hp}$</button>
+                        <button onclick="checkMCQ(5, 'B')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-5">B: $20\text{ hp}$</button>
+                        <button onclick="checkMCQ(5, 'C')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-5">C: $30\text{ hp}$</button>
+                        <button onclick="checkMCQ(5, 'D')" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-indigo-50 transition quiz-opt-5">D: $15\text{ hp}$</button>
+                    </div>
+                    <p id="feedback-5" class="hidden font-medium text-sm"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-950 text-indigo-200 py-12 px-6 text-center text-sm border-t border-indigo-900">
+        <p>&copy; 2026 Mechanical Power Physics Learning Module. Variables and equations formatted in standard LaTeX physical representations.</p>
+    </footer>
+
+    <script>
+        // --- 1. CRANE HOIST SIMULATION ---
+        let craneM = 100;
+        let craneH = 5.0;
+        let craneT = 5.0;
+        let craneAnimActive = false;
+        let craneAnimId;
+        let cranePosT = 0;
+
+        function updateCraneValues() {
+            if (craneAnimActive) return;
+            craneM = parseFloat(document.getElementById('slider-crane-m').value);
+            craneH = parseFloat(document.getElementById('slider-crane-h').value);
+            craneT = parseFloat(document.getElementById('slider-crane-t').value);
+
+            document.getElementById('slider-m-lbl').innerText = craneM + ' kg';
+            document.getElementById('slider-h-lbl').innerText = craneH.toFixed(1) + ' m';
+            document.getElementById('slider-t-lbl').innerText = craneT.toFixed(1) + ' s';
+
+            document.getElementById('crane-mass-txt').innerText = craneM + 'kg';
+            document.getElementById('crane-height-txt').innerText = 'h = ' + craneH.toFixed(1) + ' m';
+
+            // Work done = mgh
+            const work = craneM * 9.81 * craneH;
+            // Power = work / t
+            const power = work / craneT;
+
+            document.getElementById('crane-work-lbl').innerText = Math.round(work).toLocaleString() + ' J';
+            document.getElementById('crane-power-lbl').innerText = Math.round(power).toLocaleString() + ' W';
+        }
+
+        function runCraneLift() {
+            if (craneAnimActive) return;
+            craneAnimActive = true;
+
+            // Lock sliders
+            document.getElementById('slider-crane-m').disabled = true;
+            document.getElementById('slider-crane-h').disabled = true;
+            document.getElementById('slider-crane-t').disabled = true;
+
+            cranePosT = 0;
+            const load = document.getElementById('crane-load');
+            const cable = document.getElementById('crane-cable');
+            
+            // Speed of animation steps is governed by the selected lifting duration
+            const steps = craneT * 60; // 60fps approx
+            const stepVal = 1 / steps;
+
+            function animate() {
+                if (cranePosT <= 1.0) {
+                    // Vertical visual displacement (cable goes up, box goes up)
+                    // At T=0, y=100. At T=1, y=45.
+                    const yVal = 100 - (cranePosT * 55);
+                    load.setAttribute('transform', `translate(195, ${yVal})`);
+                    cable.setAttribute('y2', yVal);
+
+                    cranePosT += stepVal;
+                    craneAnimId = requestAnimationFrame(animate);
+                } else {
+                    craneAnimActive = false;
+                    document.getElementById('slider-crane-m').disabled = false;
+                    document.getElementById('slider-crane-h').disabled = false;
+                    document.getElementById('slider-crane-t').disabled = false;
+                }
+            }
+            animate();
+        }
+
+        function resetCraneSim() {
+            cancelAnimationFrame(craneAnimId);
+            craneAnimActive = false;
+            document.getElementById('slider-crane-m').disabled = false;
+            document.getElementById('slider-crane-h').disabled = false;
+            document.getElementById('slider-crane-t').disabled = false;
+
+            document.getElementById('crane-load').setAttribute('transform', 'translate(195, 100)');
+            document.getElementById('crane-cable').setAttribute('y2', '100');
+            updateCraneValues();
+        }
+
+        updateCraneValues();
+
+
+        // --- 2. CAR POWER VS FORCE AND VELOCITY SIMULATION ---
+        let carForce = 800;
+        let carSpeed = 30;
+        let bgOffset = 0;
+
+        function updateCarSim() {
+            carForce = parseFloat(document.getElementById('car-force-slider').value);
+            carSpeed = parseFloat(document.getElementById('car-speed-slider').value);
+
+            document.getElementById('car-force-lbl').innerText = carForce + ' N';
+            document.getElementById('car-speed-lbl').innerText = carSpeed.toFixed(1) + ' m/s';
+
+            // P = F * v
+            const watts = carForce * carSpeed;
+            const hp = watts / 746;
+
+            document.getElementById('car-watts-lbl').innerText = Math.round(watts).toLocaleString() + ' W';
+            document.getElementById('car-hp-lbl').innerText = hp.toFixed(1) + ' hp';
+
+            // Update force vector arrows lengths
+            const baseLen = 40;
+            const dragArrowLen = baseLen + (carForce / 2000) * 80;
+            const driveArrowLen = baseLen + (carForce / 2000) * 80;
+
+            document.getElementById('svg-drag-arrow').setAttribute('d', `M 120 70 L ${120 - dragArrowLen} 70`);
+            document.getElementById('svg-drive-arrow').setAttribute('d', `M 160 70 L ${160 + driveArrowLen} 70`);
+        }
+
+        // Scrolling background to represent velocity
+        function scrollBackground() {
+            // Speed factor
+            const scrollRate = (carSpeed / 50) * 4;
+            bgOffset -= scrollRate;
+            if (bgOffset <= -16) bgOffset = 0;
+
+            const bg = document.getElementById('car-bg-layer');
+            if (bg) {
+                bg.style.backgroundPositionX = bgOffset + 'px';
+            }
+            requestAnimationFrame(scrollBackground);
+        }
+        updateCarSim();
+        scrollBackground();
+
+
+        // --- 3. POWER VS TIME AREA INTEGRATOR ---
+        let p1 = 50;
+        let p2 = 50;
+        let p3 = 0;
+
+        function updateGraphSandbox() {
+            p1 = parseFloat(document.getElementById('slider-p1').value);
+            p2 = parseFloat(document.getElementById('slider-p2').value);
+            p3 = parseFloat(document.getElementById('slider-p3').value);
+
+            // Labels update
+            document.getElementById('lbl-p1').innerText = p1 + ' W';
+            document.getElementById('lbl-p2').innerText = p2 + ' W';
+            document.getElementById('lbl-p3').innerText = p3 + ' W';
+
+            // Calculate area (Interval is 5s wide each)
+            // Area 1: trapezoid from 0W to P1 -> (0 + P1)/2 * 5
+            const a1 = 0.5 * p1 * 5;
+            // Area 2: trapezoid from P1 to P2 -> (P1 + P2)/2 * 5
+            const a2 = 0.5 * (p1 + p2) * 5;
+            // Area 3: trapezoid from P2 to P3 -> (P2 + P3)/2 * 5
+            const a3 = 0.5 * (p2 + p3) * 5;
+
+            const totalWork = a1 + a2 + a3;
+
+            document.getElementById('graph-work-lbl').innerText = totalWork.toLocaleString() + ' J';
+
+            document.getElementById('math-area-1').innerText = Math.round(a1) + ' J';
+            document.getElementById('math-area-2').innerText = Math.round(a2) + ' J';
+            document.getElementById('math-area-3').innerText = Math.round(a3) + ' J';
+
+            // SVG updates (Graph coordinates scale: 0W is 160px height, 100W is 40px height)
+            // Y_px = 160 - (Power * 1.2)
+            const y_p1 = 160 - (p1 * 1.2);
+            const y_p2 = 160 - (p2 * 1.2);
+            const y_p3 = 160 - (p3 * 1.2);
+
+            // Areas
+            document.getElementById('svg-area-1').setAttribute('d', `M 40 160 L 40 160 L 133 ${y_p1} L 133 160 Z`);
+            document.getElementById('svg-area-2').setAttribute('d', `M 133 160 L 133 ${y_p1} L 226 ${y_p2} L 226 160 Z`);
+            document.getElementById('svg-area-3').setAttribute('d', `M 226 160 L 226 ${y_p2} L 320 ${y_p3} L 320 160 Z`);
+
+            // Graph line path
+            document.getElementById('svg-graph-line').setAttribute('d', `M 40 160 L 133 ${y_p1} L 226 ${y_p2} L 320 ${y_p3}`);
+        }
+        updateGraphSandbox();
+
+
+        // --- 4. CHALLENGES ASSESSMENT WORKBOOK CHECKS ---
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+        }
+
+        function checkTask1() {
+            const val = parseFloat(document.getElementById('task1-input').value);
+            const msg = document.getElementById('msg-task-1');
+            if (Math.abs(val - 1226.25) < 2.0 || Math.abs(val - 1226) < 2.0) {
+                msg.textContent = "Correct! The useful mechanical power is exactly 1226.25 W.";
+                msg.className = "mt-4 font-medium text-green-600";
+            } else {
+                msg.textContent = "Incorrect. Use the formula: P = mgh / t.";
+                msg.className = "mt-4 font-medium text-red-600";
+            }
+        }
+
+        function checkTask2() {
+            const val = parseFloat(document.getElementById('task2-input').value);
+            const msg = document.getElementById('msg-task-2');
+            if (Math.abs(val - 29750) < 5.0) {
+                msg.textContent = "Correct! The developed engine power is 29,750 W (or 29.75 kW).";
+                msg.className = "mt-4 font-medium text-green-600";
+            } else {
+                msg.textContent = "Incorrect. Use the formula: P = F · v.";
+                msg.className = "mt-4 font-medium text-red-600";
+            }
+        }
+
+        function checkTask3() {
+            const val = parseFloat(document.getElementById('task3-input').value);
+            const msg = document.getElementById('msg-task-3');
+            if (Math.abs(val - 39.88) < 0.1 || Math.abs(val - 40.0) < 0.2) {
+                msg.textContent = "Correct! The developed power equates to approx. 39.88 hp.";
+                msg.className = "mt-4 font-medium text-green-600";
+            } else {
+                msg.textContent = "Incorrect. Divide the Power in Watts by 746.";
+                msg.className = "mt-4 font-medium text-red-600";
+            }
+        }
+
+        function checkTask4() {
+            const val = parseFloat(document.getElementById('task4-input').value);
+            const msg = document.getElementById('msg-task-4');
+            if (Math.abs(val - 1000) < 5.0) {
+                msg.textContent = "Correct! The total energy consumed is equal to 1000 J (or 1.00 kJ).";
+                msg.className = "mt-4 font-medium text-green-600";
+            } else {
+                msg.textContent = "Incorrect. Calculate the sum of the triangular and rectangular area segments under the curve.";
+                msg.className = "mt-4 font-medium text-red-600";
+            }
+        }
+
+        function checkTask5() {
+            const valA = parseFloat(document.getElementById('task5a-input').value);
+            const valB = parseFloat(document.getElementById('task5b-input').value);
+            const msg = document.getElementById('msg-task-5');
+
+            let correctA = Math.abs(valA - 50.0) < 0.5;
+            let correctB = Math.abs(valB - 11772) < 5.0 || Math.abs(valB - 11760) < 20.0;
+
+            if (correctA && correctB) {
+                msg.textContent = "Correct! Mass flow is 50 kg/s and useful electric power generated is 11,772 W.";
+                msg.className = "mt-4 font-medium text-green-600";
+            } else if (correctA || correctB) {
+                msg.textContent = `Partial Success! ${correctA ? 'Part (a)' : 'Part (b)'} is correct. Check remaining calculations.`;
+                msg.className = "mt-4 font-medium text-amber-600";
+            } else {
+                msg.textContent = "Incorrect. Recall density = mass/volume, and useful Power_out = mgh/t * efficiency.";
+                msg.className = "mt-4 font-medium text-red-600";
+            }
+        }
+
+
+        // --- 5. MULTIPLE CHOICE KNOWLEDGE CHECKS ---
+        const answers = {
+            1: 'C',
+            2: 'B',
+            3: 'B',
+            4: 'C',
+            5: 'B'
+        };
+
+        function checkMCQ(qNum, selected) {
+            const feedback = document.getElementById(`feedback-${qNum}`);
+            const buttons = document.querySelectorAll(`.quiz-opt-${qNum}`);
+            
+            feedback.classList.remove('hidden', 'text-green-600', 'text-red-600');
+            
+            if (selected === answers[qNum]) {
+                feedback.innerText = "Correct! Your mechanical power physics knowledge is rock solid.";
+                feedback.classList.add('text-green-600');
+            } else {
+                feedback.innerText = `Incorrect. The correct answer was option ${answers[qNum]}.`;
+                feedback.classList.add('text-red-600');
+            }
+            feedback.classList.remove('hidden');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-indigo-500');
+                if (btn.innerText.startsWith(selected)) {
+                    btn.classList.add('ring-2', 'ring-indigo-500');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
